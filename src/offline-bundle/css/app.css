@@ -686,3 +686,9 @@ body.landing { background: transparent; }
 .episode.is-soon:hover { background: none; }
 .episode.is-soon .episode__thumb i, .episode.is-soon::after, .modal__ep.is-soon::after { display: none; }
 .eps__item.is-soon { pointer-events: none; filter: grayscale(.85); }
+
+/* Application de bureau Moviz : pas de barre de défilement pour la page (la molette, le clavier et le pavé tactile défilent toujours),
+   et barres discrètes et sombres pour les zones qui défilent à l'intérieur (au lieu des barres blanches de Windows) */
+html:has(> body.desktop-app) { scrollbar-width: none; }
+html:has(> body.desktop-app)::-webkit-scrollbar { display: none; }
+.desktop-app * { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }

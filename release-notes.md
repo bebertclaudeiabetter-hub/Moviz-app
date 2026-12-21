@@ -1,5 +1,4 @@
-Première version de l'application Moviz :
-- le site en direct dans une vraie fenêtre, avec la DA Orbite ;
-- Rich Presence Discord intégrée (compte Discord lié sur le site) ;
-- téléchargements directs depuis le serveur vidéo, chiffrés, lisibles hors ligne ;
-- mises à jour automatiques.
+Moviz 1.0.1 :
+- nouvel écran de démarrage « Éclosion », affiché 2,5 secondes à chaque lancement ;
+- son d'ouverture discret (désactivable dans le menu : « Son d'ouverture ») ;
+- petites corrections.

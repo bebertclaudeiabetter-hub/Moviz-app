@@ -1,7 +1,7 @@
 {
   "name": "moviz-desktop",
   "productName": "Moviz",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Application de bureau Moviz (Windows / Mac) : le site, la Rich Presence Discord, les téléchargements hors ligne chiffrés et les mises à jour automatiques.",
   "author": "Moviz",
   "license": "UNLICENSED",

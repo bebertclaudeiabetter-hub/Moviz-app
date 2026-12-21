@@ -14,6 +14,7 @@ const DEFAULTS = {
   openAtLogin: false,          // lancer au démarrage de l'ordinateur
   zoom: 0,                     // niveau de zoom de la page
   lastUrl: '',                 // dernière page ouverte (reprise au lancement)
+  startupSound: true,          // son d'ouverture joué avec l'écran de démarrage
 };
 
 let data = null;

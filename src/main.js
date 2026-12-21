@@ -36,6 +36,8 @@ let win = null;        // fenêtre principale (BaseWindow)
 let titleView = null;  // barre de titre
 let siteView = null;   // le site
 let splash = null;
+let splashAt = 0;      // moment où l'écran de démarrage s'est affiché
+let revealedAt = 0;
 let tray = null;
 let ses = null;
 let quitting = false;
@@ -120,10 +122,12 @@ function createSplash() {
   splash = new BrowserWindow({
     width: 380, height: 420, frame: false, transparent: true, resizable: false, movable: true, center: true, show: false,
     skipTaskbar: false, title: 'Moviz', icon: ICON, backgroundColor: '#00000000', hasShadow: true,
-    webPreferences: { sandbox: true, contextIsolation: true, devTools: false },
+    // Le son d'ouverture (balise <audio autoplay>) doit pouvoir partir sans clic de l'utilisateur.
+    webPreferences: { sandbox: true, contextIsolation: true, devTools: false, autoplayPolicy: 'no-user-gesture-required' },
   });
+  splash.webContents.setAudioMuted(!settings.get('startupSound'));
   splash.loadFile(UI('splash.html'));
-  splash.once('ready-to-show', () => splash && splash.show());
+  splash.once('ready-to-show', () => { if (splash) { splashAt = Date.now(); splash.show(); } });
   splash.on('closed', () => { splash = null; });
 }
 
@@ -225,16 +229,35 @@ function showWindow() {
 }
 
 let shown = false;
+let revealTimer = null;
+const SPLASH_MIN = 2500;   // à chaque ouverture, l'animation de démarrage reste au moins 2,5 s : la durée du son d'ouverture
+const SPLASH_SOUND = 2600; // durée du son (2,5 s) + une petite marge, si l'écran doit disparaître avant la fin
 function revealMain(hidden = false) {
   if (shown || !win) return;
+  if (!hidden && splash) {
+    const wait = SPLASH_MIN - (Date.now() - (splashAt || Date.now()));
+    if (wait > 50) {
+      if (!revealTimer) revealTimer = setTimeout(() => { revealTimer = null; revealMain(hidden); }, wait);
+      return;
+    }
+  }
   shown = true;
+  revealedAt = Date.now();
   if (hidden) {
     if (!settings.get('closeToTray')) { win.showInactive(); win.minimize(); }
   } else {
     win.show();
     win.focus();
   }
-  if (splash) setTimeout(() => splash && splash.close(), 150);
+  // L'écran de démarrage disparaît tout de suite, mais reste ouvert (caché) jusqu'à la fin du son d'ouverture.
+  if (splash) {
+    const soundLeft = settings.get('startupSound') && splashAt ? SPLASH_SOUND - (Date.now() - splashAt) : 0;
+    setTimeout(() => {
+      if (!splash) return;
+      splash.hide();
+      setTimeout(() => splash && splash.close(), Math.max(0, soundLeft - 150));
+    }, 150);
+  }
 }
 
 // --- Le site dans la fenêtre ---------------------------------------------------------------------------------------------
@@ -517,6 +540,7 @@ function appMenu() {
       label: 'Lancer au démarrage de l\'ordinateur', type: 'checkbox', checked: Boolean(login.openAtLogin),
       click: (mi) => { app.setLoginItemSettings({ openAtLogin: mi.checked, args: ['--hidden'] }); settings.set('openAtLogin', mi.checked); },
     },
+    { label: "Son d'ouverture", type: 'checkbox', checked: Boolean(settings.get('startupSound')), click: (mi) => settings.set('startupSound', mi.checked) },
     ...(isMac ? [] : [{ label: 'Fermer dans la zone de notification', type: 'checkbox', checked: Boolean(settings.get('closeToTray')), click: (mi) => settings.set('closeToTray', mi.checked) }]),
     {
       label: 'Affichage',
@@ -682,7 +706,16 @@ async function selfTest(dir) {
   const log = (...m) => fs.appendFileSync(path.join(dir, 'log.txt'), m.join(' ') + '\n');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'log.txt'), '');
-  await wait(9000);
+  // Écran de démarrage et son d'ouverture : état toutes les 300 ms (v = visible, s = son audible, x = fermé).
+  const t0 = Date.now();
+  const marks = [];
+  for (let i = 0; i < 12; i++) {
+    marks.push(`${Date.now() - t0}:${splash ? (splash.isVisible() ? 'v' : '-') + (splash.webContents.isCurrentlyAudible() ? 's' : '') : 'x'}`);
+    await wait(300);
+  }
+  log('splash-etat', marks.join(' '));
+  await wait(9000 - (Date.now() - t0));
+  log('splash', splashAt ? `${revealedAt - splashAt} ms` : 'absent');
   log('url', siteView.webContents.getURL(), 'title', siteView.webContents.getTitle());
   log('ua', siteView.webContents.getUserAgent());
   log('presence', JSON.stringify(presence.status));

@@ -1,0 +1,29 @@
+/* C · Gravité : trois orbites inclinées se resserrent autour du logo, le nom se contracte comme attiré au centre. */
+.atom { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin-top: -40px; pointer-events: none; animation: settle 1.4s var(--ease) both; }
+.orb { position: absolute; left: -95px; top: -95px; width: 190px; height: 190px; }
+.orb--1 { transform: rotate(0deg) scaleY(.38); }
+.orb--2 { transform: rotate(60deg) scaleY(.38); }
+.orb--3 { transform: rotate(-60deg) scaleY(.38); }
+.spin { width: 100%; height: 100%; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .12); animation: spin 1.8s linear infinite; }
+.orb--2 .spin { animation-duration: 2.3s; animation-direction: reverse; }
+.orb--3 .spin { animation-duration: 2.8s; }
+.spin i { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+.orb--2 .spin i { background: var(--accent2); box-shadow: 0 0 16px var(--accent2); }
+.orb--3 .spin i { background: #fff; box-shadow: 0 0 16px #fff; }
+.logo { animation: pop .8s var(--ease) .35s both; }
+.word { margin-top: 6px; animation: pull 1s var(--ease) .55s both; }
+.word span { opacity: 0; animation: fadein .6s ease forwards; animation-delay: .55s; }
+.word span:nth-child(2) { animation-delay: .6s; }
+.word span:nth-child(3) { animation-delay: .65s; }
+.word span:nth-child(4) { animation-delay: .7s; }
+.word span:nth-child(5) { animation-delay: .75s; }
+.dots { display: flex; gap: 6px; margin-top: 10px; opacity: 0; animation: fadein .4s ease 1.1s forwards; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: #a1a1b2; animation: bounce 1s ease-in-out infinite; }
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes settle { from { transform: scale(2.1) rotate(-50deg); opacity: 0; } 30% { opacity: 1; } }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } }
+@keyframes pull { from { letter-spacing: .5em; } }
+@keyframes fadein { to { opacity: 1; } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-5px); opacity: 1; background: var(--accent); } }

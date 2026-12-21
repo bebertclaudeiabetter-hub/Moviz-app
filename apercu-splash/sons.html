@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Moviz · 3 sons d'ouverture</title>
+  <style>
+    @font-face { font-family: "Inter"; src: url("../src/ui/fonts/inter.woff2") format("woff2"); font-weight: 100 900; }
+    body { margin: 0; min-height: 100vh; font-family: "Inter", system-ui, sans-serif; color: #fff; background: #111218; display: grid; place-items: center; }
+    .wrap { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; justify-content: center; padding: 24px; }
+    h1 { font-size: 18px; font-weight: 800; margin: 0 0 4px; }
+    p.hint { color: #a1a1b2; font-size: 13px; margin: 0 0 18px; max-width: 340px; }
+    iframe { width: 380px; height: 420px; border: 0; border-radius: 26px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+    .list { display: grid; gap: 12px; }
+    button { all: unset; cursor: pointer; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; align-items: center; padding: 14px 18px; border-radius: 18px; background: #1b1c26; border: 1px solid rgba(255, 255, 255, .08); width: 340px; }
+    button:hover, button.on { border-color: #7c6cff; background: #22213a; }
+    button b { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; background: #7c6cff; display: grid; place-items: center; font-size: 16px; }
+    button strong { font-size: 15px; }
+    button small { color: #a1a1b2; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <iframe id="anim" src="b-eclosion.html" title="Animation B"></iframe>
+    <div>
+      <h1>Son d'ouverture : choisis 1, 2 ou 3</h1>
+      <p class="hint">Chaque bouton rejoue l'animation B avec son son, exactement comme à l'ouverture de l'app (2 s). Monte un peu le volume.</p>
+      <div class="list">
+        <button data-src="sons/1-eclat.wav?v=8"><b>▶</b><strong>1 · Éclat</strong><small>Souffle qui monte, impact grave, accord lumineux, scintillement sur le reflet.</small></button>
+        <button data-src="sons/2-carillon.wav?v=8"><b>▶</b><strong>2 · Carillon</strong><small>Trois cloches qui montent avec les trois ondes, nappe douce sous le nom.</small></button>
+        <button data-src="sons/3-neon.wav?v=8"><b>▶</b><strong>3 · Néon</strong><small>Battement sourd, nappe synthé qui s'ouvre, petit arpège qui grimpe.</small></button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const frame = document.getElementById('anim');
+    let audio = null;
+    document.querySelectorAll('button').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
+      if (audio) audio.pause();
+      audio = new Audio(btn.dataset.src);
+      frame.onload = () => { frame.onload = null; audio.play(); };
+      frame.contentWindow.location.reload();
+    }));
+  </script>
+</body>
+</html>

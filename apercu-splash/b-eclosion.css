@@ -1,0 +1,19 @@
+/* B · Éclosion : un point de lumière éclate en ondes, le logo jaillit, le nom se dévoile avec un reflet qui le traverse. */
+.burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin-top: -40px; pointer-events: none; }
+.burst b { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, color-mix(in srgb, var(--accent) 70%, transparent) 30%, transparent 70%);
+  transform: scale(0); opacity: 0; animation: flash .9s var(--ease) forwards; }
+.burst i { position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; border-radius: 50%; border: 1.5px solid var(--accent); transform: scale(.15); opacity: 0; animation: wave 1.4s var(--ease) .15s forwards; }
+.burst i:nth-of-type(2) { animation-delay: .32s; border-color: color-mix(in srgb, var(--accent) 60%, var(--accent2)); }
+.burst i:nth-of-type(3) { animation-delay: .5s; border-color: var(--accent2); }
+.logo { animation: jump .9s var(--ease) .2s both; }
+.word { margin-top: 6px; clip-path: inset(0 100% 0 0); animation: wipe .7s var(--ease) .75s forwards; }
+.word span { background: linear-gradient(100deg, #fff 0 35%, #e6e2ff 42%, #fff 46%, var(--accent) 80%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; background-position: 100% 0; animation: shine 1.2s ease-in-out 1.1s forwards; }
+.sub { opacity: 0; transform: translateY(6px); animation: up .6s var(--ease) 1.3s forwards; letter-spacing: .04em; }
+@keyframes flash { 40% { transform: scale(1.1); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes wave { 15% { opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes jump { from { opacity: 0; transform: scale(1.5); } 60% { opacity: 1; } }
+@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes shine { to { background-position: 0 0; } }
+@keyframes up { to { opacity: 1; transform: none; } }

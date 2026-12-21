@@ -71,11 +71,14 @@ src/
   offline-shell.js   page « Téléchargements » locale (moviz-app://)
   updater.js         mises à jour automatiques
   preload-*.js       ponts limités entre les pages et l'application
-  ui/                barre de titre, écran de démarrage, page « pas de connexion »
+  ui/                barre de titre, écran de démarrage (2,5 s + son d'ouverture), page « pas de connexion »
   offline-bundle/    copie de la page « Téléchargements » du site (secours sans connexion)
 build/               icônes, visuels et textes de l'installateur
-scripts/             compilation et vérifications
+scripts/             compilation et vérifications ; make-sounds.js fabrique le son d'ouverture (synthèse, aucun fichier externe)
 ```
+
+Le son d'ouverture (`src/ui/sound/ouverture.wav`) est généré par `node scripts/make-sounds.js` et se coupe dans le
+menu de l'application (« Son d'ouverture »).
 
 ## Licence
 
