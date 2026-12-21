@@ -1,0 +1,153 @@
+{
+  "name": "moviz-desktop",
+  "productName": "Moviz",
+  "version": "1.0.0",
+  "description": "Application de bureau Moviz (Windows / Mac) : le site, la Rich Presence Discord, les téléchargements hors ligne chiffrés et les mises à jour automatiques.",
+  "author": "Moviz",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "moviz": {
+    "site": "https://moviz.beberthost.fr"
+  },
+  "scripts": {
+    "start": "electron .",
+    "sync": "node scripts/sync-offline.js",
+    "assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-assets.ps1",
+    "dist:win": "node scripts/build.js --win",
+    "dist:mac": "node scripts/build.js --mac",
+    "release": "node scripts/release.js",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.9"
+  },
+  "devDependencies": {
+    "electron": "38.8.6",
+    "electron-builder": "26.15.3"
+  },
+  "overrides": {
+    "brace-expansion@^2": "2.1.7",
+    "semver@^5": "5.7.2",
+    "@noble/hashes@^2": "2.4.0",
+    "@types/node@^22": "22.20.4",
+    "brace-expansion@^1": "1.1.21",
+    "semver@^6": "6.3.1"
+  },
+  "build": {
+    "appId": "fr.moviz.desktop",
+    "productName": "Moviz",
+    "copyright": "© 2026 Moviz",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "protocols": [
+      {
+        "name": "Moviz",
+        "schemes": [
+          "moviz"
+        ]
+      }
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://moviz.beberthost.fr/downloads/desktop/",
+        "channel": "latest"
+      }
+    ],
+    "releaseInfo": {
+      "releaseNotesFile": "release-notes.md"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Moviz-Setup-${version}.${ext}",
+      "legalTrademarks": "Moviz",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/installerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "license": "build/license_fr.txt",
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Moviz",
+      "uninstallDisplayName": "Moviz",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "language": "1036",
+      "installerLanguages": [
+        "fr_FR"
+      ],
+      "multiLanguageInstaller": false,
+      "differentialPackage": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.entertainment",
+      "icon": "build/icon.png",
+      "artifactName": "Moviz-${version}-${arch}.${ext}",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "darkModeSupport": true
+    },
+    "dmg": {
+      "title": "Moviz ${version}",
+      "background": "build/dmg-background.png",
+      "iconSize": 110,
+      "window": {
+        "width": 640,
+        "height": 420
+      },
+      "contents": [
+        {
+          "x": 180,
+          "y": 215
+        },
+        {
+          "x": 460,
+          "y": 215,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}

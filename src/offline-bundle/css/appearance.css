@@ -1,0 +1,54 @@
+.logo__mark { width: 38px; height: 38px; padding: 0; overflow: hidden; background: none; box-shadow: 0 6px 24px rgba(0,0,0,.35); border-radius: 25%; }
+.logo__mark img { display: block; width: 100%; height: 100%; object-fit: cover; animation: moviz-breathe 7s ease-in-out infinite; }
+.logo .logo__mark--word { width: 128px; height: 42px; border-radius: 0; box-shadow: none; overflow: visible; }
+.logo .logo__mark--word img { object-fit: contain; }
+.logo .logo__mark--word + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.site-loader__mark img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 25%; }
+.logo__text, .admin__logo > span:last-child { letter-spacing: -.055em; }
+.logo:hover .logo__mark, .admin__logo:hover .logo__mark { animation: moviz-glint .7s ease both; }
+@keyframes moviz-glint { 50% { transform: translateY(-2px) rotate(-5deg) scale(1.08); filter: brightness(1.2); } }
+/* Respiration du logo : agrandissement seul (le filter: brightness animé en continu redessinait le logo à chaque image, sur toutes les pages) */
+@keyframes moviz-breathe { 50% { transform: scale(1.06); } }
+
+body.theme--christmas { --season-glow: rgba(215,55,77,.23); --season-edge: rgba(249,183,146,.24); --accent-2: #f9b792; --accent-3: #2ea35b; --accent-ink: #fff4e6; background: radial-gradient(ellipse at 10% 0%, #38202d 0, transparent 38%), radial-gradient(ellipse at 100% 20%, #12362f 0, transparent 35%), #101217; }
+body.theme--halloween { --season-glow: rgba(242,119,30,.23); --season-edge: rgba(255,163,74,.24); --accent-2: #ffa34a; --accent-3: #a855f7; --accent-ink: #fff0dd; background: radial-gradient(ellipse at 5% 0%, #402345 0, transparent 40%), radial-gradient(ellipse at 100% 16%, #482b19 0, transparent 37%), #100e17; }
+body.theme--summer { --season-glow: rgba(17,183,192,.23); --season-edge: rgba(128,235,222,.25); --accent-2: #ffd783; --accent-3: #80ebde; --accent-ink: #effffd; background: radial-gradient(ellipse at 8% 0%, #13434b 0, transparent 39%), radial-gradient(ellipse at 100% 20%, #43352d 0, transparent 37%), #0b1821; }
+:root { --accent-2: #ff6ad5; --accent-3: #38bdf8; --season-edge: rgba(255,255,255,.12); }
+body[class*="theme--"]:not(.theme--classic)::before { background: radial-gradient(55% 60% at 50% 0%, var(--season-glow), transparent 72%); }
+body[class*="theme--"]:not(.theme--classic) .nav__pill,
+body[class*="theme--"]:not(.theme--classic) .card-box,
+body[class*="theme--"]:not(.theme--classic) .panel,
+body[class*="theme--"]:not(.theme--classic) .community-panel,
+body[class*="theme--"]:not(.theme--classic) .bento__card { box-shadow: inset 0 0 0 1px var(--season-edge), 0 16px 38px rgba(0,0,0,.14); }
+body[class*="theme--"]:not(.theme--classic) .hero__shade,
+body[class*="theme--"]:not(.theme--classic) .detail__shade { opacity: .95; }
+
+.season-scene { position: fixed; inset: 0 0 auto; height: min(38vh, 280px); overflow: hidden; pointer-events: none; z-index: 4; color: #fff; }
+.season-scene::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, transparent, var(--season-edge), var(--accent), var(--season-edge), transparent); opacity: .8; }
+.season-scene span { position: absolute; top: -35px; left: 8%; font-size: 19px; opacity: .35; animation: season-drift 16s linear infinite; }
+.season-scene span:nth-child(2) { left: 24%; animation-delay: -8s; font-size: 12px; }
+.season-scene span:nth-child(3) { left: 42%; animation-delay: -3s; font-size: 25px; }
+.season-scene span:nth-child(4) { left: 63%; animation-delay: -11s; font-size: 15px; }
+.season-scene span:nth-child(5) { left: 79%; animation-delay: -6s; font-size: 21px; }
+.season-scene span:nth-child(6) { left: 94%; animation-delay: -13s; font-size: 13px; }
+.theme--christmas .season-scene { color: #e9fbff; text-shadow: 0 0 18px #bde8ff; }
+.theme--halloween .season-scene { color: #ffb257; text-shadow: 0 0 20px #ff8a30; }
+.theme--summer .season-scene { color: #ffdc8a; text-shadow: 0 0 20px #ffd783; }
+@keyframes season-drift { from { transform: translate3d(0, 0, 0) rotate(0); } to { transform: translate3d(35px, 310px, 0) rotate(90deg); } }
+@media (max-width: 700px) { .season-scene span:nth-child(even) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .season-scene span, .logo__mark img, .logo:hover .logo__mark, .admin__logo:hover .logo__mark { animation: none; } }
+.tv-mode .season-scene span { animation: none; top: 20px; }
+.tv-mode .logo__mark img { animation: none; }
+
+/* Nouvelles pages (Regarder ensemble, Wrapped, Discord) : bordures et reflets aux couleurs de la saison */
+body[class*="theme--"]:not(.theme--classic) .party { box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 0 0 1px var(--season-edge); }
+body[class*="theme--"]:not(.theme--classic) .party-feed__item,
+body[class*="theme--"]:not(.theme--classic) .player__party-btn { box-shadow: inset 0 0 0 1px var(--season-edge), 0 12px 32px rgba(0,0,0,.4); }
+body[class*="theme--"]:not(.theme--classic) .pj__ticket { box-shadow: 0 30px 80px rgba(0,0,0,.5), inset 0 0 0 1px var(--season-edge); }
+body[class*="theme--"]:not(.theme--classic) .pj__steps li,
+body[class*="theme--"]:not(.theme--classic) .wrecords > div,
+body[class*="theme--"]:not(.theme--classic) .wrecap > div,
+body[class*="theme--"]:not(.theme--classic) .wtop li,
+body[class*="theme--"]:not(.theme--classic) .dsc-card { box-shadow: inset 0 0 0 1px var(--season-edge); }
+body[class*="theme--"]:not(.theme--classic) .pj__bg i { opacity: .34; }
+body[class*="theme--"]:not(.theme--classic) .pj::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, transparent, var(--season-edge), var(--accent), var(--season-edge), transparent); opacity: .8; }

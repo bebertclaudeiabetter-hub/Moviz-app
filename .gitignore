@@ -1,0 +1,11 @@
+# Dépendances et fichiers compilés (recréés par npm ci / npm run dist:*)
+node_modules/
+dist/
+out/
+
+# Fichiers locaux
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*

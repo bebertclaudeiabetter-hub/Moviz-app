@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'">
+  <title>Moviz</title>
+  <link rel="stylesheet" href="titlebar.css">
+</head>
+<body>
+  <header class="tb" id="tb">
+    <div class="tb__brand">
+      <img src="img/icon.png" alt="" width="22" height="22">
+      <span>Moviz</span>
+    </div>
+
+    <nav class="tb__nav" aria-label="Navigation">
+      <button type="button" class="tb__btn" data-action="back" id="tb-back" title="Précédent (Alt+←)" aria-label="Précédent">
+        <svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+      </button>
+      <button type="button" class="tb__btn" data-action="forward" id="tb-forward" title="Suivant (Alt+→)" aria-label="Suivant">
+        <svg viewBox="0 0 24 24"><path d="M10 6 8.6 7.4 13.2 12l-4.6 4.6L10 18l6-6z"/></svg>
+      </button>
+      <button type="button" class="tb__btn" data-action="reload" id="tb-reload" title="Actualiser (F5)" aria-label="Actualiser">
+        <svg viewBox="0 0 24 24" class="tb__reload"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.74 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z"/></svg>
+      </button>
+      <button type="button" class="tb__btn" data-action="home" title="Accueil" aria-label="Accueil">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </button>
+    </nav>
+
+    <div class="tb__title" id="tb-title">Moviz</div>
+    <div class="tb__load" id="tb-load" aria-hidden="true"></div>
+
+    <div class="tb__tools">
+      <button type="button" class="tb__pill tb__pill--update" data-action="update" id="tb-update" hidden>
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z"/></svg>
+        <span id="tb-update-text">Mise à jour</span>
+        <i class="tb__bar"><b id="tb-update-bar"></b></i>
+      </button>
+
+      <button type="button" class="tb__pill" data-action="downloads" id="tb-dl" title="Mes téléchargements (Ctrl+J)">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z"/></svg>
+        <span>Téléchargements</span>
+        <em class="tb__count" id="tb-dl-count" hidden></em>
+        <i class="tb__bar" id="tb-dl-track" hidden><b id="tb-dl-bar"></b></i>
+      </button>
+
+      <button type="button" class="tb__pill tb__pill--discord" data-action="presence" id="tb-presence" data-state="starting" title="Rich Presence Discord">
+        <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.3-.9-9.8-3.6-13.8zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+        <i class="tb__dot"></i>
+        <span id="tb-presence-text">Discord</span>
+      </button>
+
+      <button type="button" class="tb__btn" data-action="menu" id="tb-menu" title="Réglages de l'application" aria-label="Réglages">
+        <svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+      </button>
+    </div>
+
+    <div class="tb__win" id="tb-win">
+      <button type="button" class="tb__wc" data-action="minimize" aria-label="Réduire">
+        <svg viewBox="0 0 12 12"><path d="M1 6.5h10v1H1z"/></svg>
+      </button>
+      <button type="button" class="tb__wc" data-action="maximize" id="tb-max" aria-label="Agrandir">
+        <svg viewBox="0 0 12 12" class="tb__max"><path d="M1.5 1.5h9v9h-9z" fill="none" stroke="currentColor"/></svg>
+        <svg viewBox="0 0 12 12" class="tb__restore"><path d="M3.5 1.5h7v7M1.5 3.5h7v7h-7z" fill="none" stroke="currentColor"/></svg>
+      </button>
+      <button type="button" class="tb__wc tb__wc--close" data-action="close" aria-label="Fermer">
+        <svg viewBox="0 0 12 12"><path d="m1.7 1 4.3 4.3L10.3 1l.7.7L6.7 6l4.3 4.3-.7.7L6 6.7 1.7 11l-.7-.7L5.3 6 1 1.7z"/></svg>
+      </button>
+    </div>
+  </header>
+  <script src="titlebar.js"></script>
+</body>
+</html>

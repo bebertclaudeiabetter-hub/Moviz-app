@@ -1,0 +1,24 @@
+﻿CONDITIONS D'UTILISATION DE L'APPLICATION MOVIZ
+
+En installant l'application Moviz, tu acceptes les conditions suivantes.
+
+1. Objet
+L'application donne accès au site Moviz (https://moviz.beberthost.fr) depuis ton ordinateur. Elle affiche le site en direct : ses contenus, règles et conditions s'appliquent à l'identique.
+
+2. Compte
+Tu te connectes avec ton compte Moviz. Ta session est enregistrée sur cet ordinateur uniquement. Pense à te déconnecter sur un ordinateur partagé.
+
+3. Téléchargements hors ligne
+Les films et épisodes téléchargés sont réservés à un usage strictement personnel. Ils sont enregistrés chiffrés et ne sont lisibles que dans l'application, sur cet ordinateur et avec ce compte Windows / macOS. Toute tentative de copie, d'extraction ou de diffusion est interdite.
+
+4. Rich Presence Discord
+Si ton compte Discord est lié sur le site et que la présence est activée, l'application affiche sur ton profil Discord le film ou l'épisode que tu regardes. Tu peux la couper à tout moment (bouton Discord de la barre de titre, ou Mon compte › Discord sur le site).
+
+5. Mises à jour
+L'application se met à jour automatiquement depuis le site Moviz. Les mises à jour sont vérifiées par empreinte avant d'être installées.
+
+6. Données
+L'application n'envoie aucune donnée à des tiers. Elle communique uniquement avec le site Moviz, son serveur vidéo et, si tu l'as activée, l'application Discord installée sur ton ordinateur.
+
+7. Responsabilité
+L'application est fournie telle quelle, sans garantie. Moviz ne peut être tenu responsable d'une interruption du service ou d'une perte de fichiers téléchargés.

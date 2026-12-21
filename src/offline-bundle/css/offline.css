@@ -1,0 +1,61 @@
+/* Téléchargements hors ligne : bouton, page « Téléchargements », lecteur. */
+.offline-btn { position: relative; overflow: hidden; }
+.offline-btn[hidden] { display: none; }
+.offline-btn::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: var(--offline-pct, 0%); background: var(--accent); opacity: 0; transition: width .4s linear, opacity .2s; }
+.offline-btn[data-state="downloading"]::after, .offline-btn[data-state="paused"]::after, .offline-btn[data-state="waiting"]::after { opacity: 1; }
+.offline-btn[data-state="done"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent); }
+.offline-btn[data-state="error"] { box-shadow: inset 0 0 0 1px #fb7185; }
+.player__top .offline-btn { margin-left: auto; flex: none; height: 46px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: .9rem; }
+.player__top .offline-btn ~ .player__eps-btn { margin-left: 0; }
+.tv-mode .offline-btn, .tv-mode [data-offline-link] { display: none !important; }
+.offline-tracker { position: fixed; left: 20px; bottom: 20px; z-index: 250; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; width: min(360px, calc(100vw - 40px)); padding: 10px 14px 12px; border-radius: 16px; background: rgba(22, 22, 28, .92); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px var(--line), 0 14px 40px rgba(0, 0, 0, .5); overflow: hidden; font-size: .85rem; }
+.offline-tracker[hidden] { display: none; }
+.offline-tracker__info { display: grid; min-width: 0; }
+.offline-tracker__info strong, .offline-tracker__info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.offline-tracker__info span { color: var(--muted); }
+.offline-tracker__pause { border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 600; background: rgba(255, 255, 255, .12); }
+.offline-tracker > i { position: absolute; left: 0; bottom: 0; height: 3px; width: var(--offline-pct, 0%); background: var(--accent); transition: width .4s linear; }
+.player-page .offline-tracker, .tv-mode .offline-tracker { display: none; }
+@media (max-width: 900px) { .offline-tracker { left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); } }
+@media (max-width: 700px) { .player__top .offline-btn { padding: 0 14px; font-size: .8rem; } }
+/* Petits écrans : bouton « Télécharger » réduit à son icône pour laisser la place au bouton de séance / aux épisodes */
+@media (max-width: 400px) {
+  .player__top .offline-btn { width: 46px; padding: 0; justify-content: center; }
+  .player__top .offline-btn [data-offline-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+.offline-page { min-height: 100vh; background: var(--bg); color: var(--text); }
+.offline__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px var(--pad); }
+.offline__net { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.offline__net.is-off { color: #fbbf24; }
+.offline { max-width: 960px; margin: 0 auto; padding: 8px var(--pad) 80px; }
+.offline h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: .2em; }
+.offline__list { display: grid; gap: 14px; margin: 22px 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.offline-card { display: grid; grid-template-columns: 86px 1fr; gap: 16px; padding: 12px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.offline-card img, .offline-card__ph { width: 86px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: var(--surface-2); }
+.offline-card__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.offline-card__body strong { overflow-wrap: anywhere; }
+.offline-card__bar { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
+.offline-card__bar i { display: block; height: 100%; background: var(--accent); transition: width .4s linear; }
+.offline-card__actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+.offline-card.is-error .muted:nth-of-type(2) { color: #fb7185; }
+.offline__empty, .offline__unsupported { padding: 28px 0; color: var(--muted); }
+.offline__tips { display: grid; gap: 4px; margin: 18px 0; }
+.offline__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.offline-player { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; background: #000; }
+.offline-player[hidden] { display: none; }
+.offline-player__bar { display: flex; align-items: center; gap: 14px; padding: 12px var(--pad); padding-top: max(12px, env(safe-area-inset-top)); background: linear-gradient(#000, transparent); }
+.offline-player__bar strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.offline-player video { flex: 1; min-height: 0; width: 100%; background: #000; }
+.offline-player__error { position: absolute; inset: 50% 0 auto; text-align: center; padding: 0 24px; color: #fecaca; }
+.offline-page.is-playing { overflow: hidden; }
+.offline-player__next { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px)); z-index: 2; max-width: calc(100% - 32px); }
+.offline-player__next[hidden] { display: none; }
+.offline .btn, .offline-player .btn { min-height: 44px; }
+.offline-page :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.offline { padding-left: max(var(--pad), env(safe-area-inset-left)); padding-right: max(var(--pad), env(safe-area-inset-right)); padding-bottom: max(80px, calc(env(safe-area-inset-bottom) + 40px)); }
+@media (min-width: 1100px) { .offline { max-width: 1240px; } .offline-card { grid-template-columns: 110px 1fr; } .offline-card img, .offline-card__ph { width: 110px; } }
+@media (max-width: 420px) { .offline-card { grid-template-columns: 72px 1fr; gap: 12px; } .offline-card img, .offline-card__ph { width: 72px; } .offline-card__actions .btn { flex: 1; } }
+@media (orientation: landscape) and (max-height: 500px) { .offline-player__bar { padding-block: 6px; } }
+@media (prefers-reduced-motion: reduce) { .offline-card__bar i, .offline-btn::after { transition: none; } }
